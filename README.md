@@ -106,7 +106,7 @@ a supplied network traffic capture.
 ### Observed Indicators
 
 - Repeated outbound DNS queries
-- Changing hexadecimal-like subdomain labels
+- Changing encoded-looking alphanumeric subdomain labels
 - Unusual external DNS destination
 - Communication over UDP port 53
 
@@ -260,3 +260,87 @@ academic laboratory environments. Findings are based
 on supplied training captures and controlled exercises.
 Original packet capture files are not distributed
 through this repository.
+
+
+---
+
+## Supporting Laboratory Evidence
+
+The following screenshots document hands-on network
+traffic investigations completed during my UMGC
+graduate cybersecurity coursework.
+
+### 1. Network Reconnaissance Detection
+
+Examined TCP SYN packets and identified multiple
+destination ports associated with reconnaissance
+and port scanning activity.
+
+![Network Reconnaissance](wireshark-reconnaissance.png)
+
+### 2. Potential Command-and-Control Communication
+
+Examined repetitive outbound TCP communication
+and similarly sized packets consistent with
+potential automated C2 communication.
+
+![Command and Control Analysis](wireshark-c2-traffic.png)
+
+### 3. Potential DNS-Based Data Exfiltration
+
+Identified repeated DNS queries containing changing
+encoded-looking alphanumeric subdomain labels,
+consistent with potential DNS tunneling activity.
+
+![DNS Exfiltration Analysis](wireshark-dns-exfiltration.png)
+
+### 4. Potential Lateral Movement
+
+Investigated repeated TCP connection attempts
+over port 445 between internal laboratory hosts.
+
+![Lateral Movement Analysis](wireshark-lateral-movement.png)
+
+### 5. TCP Three-Way Handshake
+
+Verified successful TCP connection establishment
+through SYN, SYN-ACK, and ACK packets.
+
+![TCP Three-Way Handshake](wireshark-tcp-handshake.png)
+
+### 6. TCP Window Scaling Analysis
+
+Examined the initial TCP SYN packet, advertised
+receive window, MSS, and SACK capability.
+
+The initial advertised receive window was
+8,760 bytes, and window scaling was not negotiated.
+
+![TCP Window Scaling](wireshark-window-scaling.png)
+
+### 7. TCP Retransmission Investigation
+
+Used Wireshark Expert Information to identify
+two diagnostic classifications associated with
+the same suspected retransmitted packet.
+
+![TCP Retransmission Analysis](wireshark-retransmission.png)
+
+### 8. Network Throughput Analysis
+
+Evaluated TCP throughput fluctuations and the
+decline in observed throughput to zero after
+approximately five to six seconds.
+
+![Network Throughput Analysis](wireshark-throughput.png)
+
+---
+
+These original screenshots demonstrate practical
+packet inspection, threat investigation, protocol
+verification, and network performance analysis.
+
+All investigations were conducted in authorized
+academic laboratory environments. Suspected threat
+indicators do not independently establish successful
+compromise or malicious ownership of an IP address.
